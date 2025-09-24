@@ -1,55 +1,358 @@
-body{
-    background-color: #fcf3e8;  
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #fcf3e8;
     font-family: 'Times New Roman', Times, serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
 }
 
-.titulo {
-    text-align: center;
-    font-size: 25px;
-    font-family: 'Times New Roman', Times, serif;
+/* Navegación */
+.header {
+    background: linear-gradient(135deg, #fcf3e8 0%, #fce6ca 100%);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
 
-.mifoto {
-    width: 300px;
-    border-radius: 200px;
-    margin: auto;
-    display: block;
+.profile-container {
+    display: inline-block;
 }
 
-h2 {
-    text-align: left;
+.profile-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.sobremi {
+.profile-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.main-title {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.main-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.nav-link-custom {
+    color: #34495e;
+    text-decoration: none;
+    font-size: 1.1rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.7);
+    transition: all 0.3s ease;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-link-custom::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+    transition: left 0.5s;
+}
+
+.nav-link-custom:hover {
+    background: #fff;
+    color: #2c3e50;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    text-decoration: none;
+}
+
+.nav-link-custom:hover::before {
+    left: 100%;
+}
+
+/* Contenido */
+.content-section {
+    margin-bottom: 3rem;
+}
+
+.content-card {
     background-color: #fce6ca;
-    text-align: center;
-    font-size: 24px;
-    margin-right: 50px;
-    margin-left: 50px;
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.tabla {
-    width: 30%;
-    text-align: center;
-    margin: auto;
+.content-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
-#estudio h2{
-    text-align: center;
+.section-title {
+    color: #2c3e50;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    font-weight: bold;
+    position: relative;
 }
 
-.datos {
-    background-color: #fce6ca;
-    text-align: center;
-    font-size: 20px;
-    margin-right: 50px;
-    margin-left: 50px;
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #2c3e50, #34495e);
+    border-radius: 2px;
 }
 
-.datos h2{
-    text-align: center;
+.section-content {
+    font-size: 1.1rem;
+    color: #2c3e50;
 }
 
-#contacto {
-    text-align: center;
+.section-content p {
+    margin-bottom: 1rem;
+}
+
+/* Estudios */
+.study-item {
+    background: rgba(255, 255, 255, 0.6);
+    padding: 1.5rem;
+    border-radius: 10px;
+    height: 100%;
+    transition: all 0.3s ease;
+    border-left: 4px solid #2c3e50;
+}
+
+.study-item:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: translateX(5px);
+}
+
+.study-title {
+    color: #2c3e50;
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 0.8rem;
+}
+
+.study-period {
+    color: #7f8c8d;
+    font-style: italic;
+    margin-bottom: 0.5rem;
+}
+
+.study-institution {
+    color: #34495e;
+    font-weight: 500;
+    margin-bottom: 0;
+}
+
+/* Experiencia */
+.experience-item {
+    background: rgba(255, 255, 255, 0.6);
+    padding: 1.5rem;
+    border-radius: 10px;
+    height: 100%;
+    transition: all 0.3s ease;
+    border-left: 4px solid #27ae60;
+}
+
+.experience-item:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: translateX(5px);
+}
+
+.experience-title {
+    color: #2c3e50;
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 0.8rem;
+}
+
+.experience-period {
+    color: #7f8c8d;
+    font-style: italic;
+    margin-bottom: 0;
+}
+
+/* Contacto */
+.contact-card {
+    background: linear-gradient(135deg, #fce6ca 0%, #f8e6ca 100%);
+    padding: 3rem;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.contact-content {
+    margin-top: 1.5rem;
+}
+
+.contact-email {
+    font-size: 1.4rem;
+    color: #2c3e50;
+    font-weight: bold;
+    margin-bottom: 0;
+    padding: 1rem 2rem;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 25px;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.contact-email:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    margin-top: 3rem;
+}
+
+footer p {
+    font-size: 0.95rem;
+}
+
+/* Tablets */
+@media (max-width: 991.98px) {
+    .main-title {
+        font-size: 2.2rem;
+    }
+    
+    .profile-image {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .content-card {
+        padding: 2rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+}
+
+/* Móviles */
+@media (max-width: 767.98px) {
+    .main-title {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .profile-image {
+        width: 90px;
+        height: 90px;
+    }
+    
+    .nav-link-custom {
+        padding: 0.6rem 1.2rem;
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .main-navigation {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .content-card {
+        padding: 1.5rem;
+        margin: 0 1rem;
+    }
+    
+    .section-title {
+        font-size: 1.6rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .section-content {
+        font-size: 1rem;
+    }
+    
+    .study-item,
+    .experience-item {
+        padding: 1.2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .contact-card {
+        padding: 2rem 1.5rem;
+        margin: 0 1rem;
+    }
+    
+    .contact-email {
+        font-size: 1.2rem;
+        padding: 0.8rem 1.5rem;
+        width: 100%;
+        max-width: 350px;
+    }
+}
+
+/* Móviles pequeños */
+@media (max-width: 575.98px) {
+    .main-title {
+        font-size: 1.6rem;
+    }
+    
+    .profile-image {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .content-card {
+        margin: 0 0.5rem;
+        padding: 1.2rem;
+    }
+    
+    .section-title {
+        font-size: 1.4rem;
+    }
+    
+    .contact-card {
+        margin: 0 0.5rem;
+        padding: 1.5rem 1rem;
+    }
+}
+
+
+.content-section {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+
+/* Para que el header muestre correctamente los links */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 200px; 
+}
+
+@media (min-width: 768px) {
+    html {
+        scroll-padding-top: 200px; 
+    }
 }
